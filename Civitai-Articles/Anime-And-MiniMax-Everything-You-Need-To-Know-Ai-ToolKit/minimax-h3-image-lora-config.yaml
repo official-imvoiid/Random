@@ -1,0 +1,97 @@
+# MiniMax-H3-Image LoRA - AI Toolkit config (RunPod, RTX A40 48 GB)
+# Change: name, trigger_word, dataset folder_path
+job: extension
+config:
+  name: your_project_name
+  process:
+  - type: diffusion_trainer
+    training_folder: /workspace/ai-toolkit/output
+    sqlite_db_path: ./aitk_db.db
+    device: cuda
+    trigger_word: your_trigger
+    performance_log_every: 10
+    network:
+      type: lora
+      linear: 32
+      linear_alpha: 32
+      network_kwargs:
+        ignore_if_contains:
+        - adaln_proj
+    save:
+      dtype: bf16
+      save_every: 500
+      max_step_saves_to_keep: 8
+      save_format: diffusers
+      push_to_hub: false
+    datasets:
+    - folder_path: /workspace/ai-toolkit/datasets/your-dataset
+      mask_path: null
+      mask_min_value: 0.1
+      default_caption: ''
+      caption_ext: txt
+      caption_dropout_rate: 0.05
+      cache_latents_to_disk: true
+      is_reg: false
+      network_weight: 1
+      resolution:
+      - 768
+      - 1024
+      - 512
+      num_frames: 1
+      shrink_video_to_frames: true
+      flip_x: false
+      flip_y: false
+      num_repeats: 1
+    train:
+      batch_size: 1
+      steps: 6000
+      gradient_accumulation: 1
+      train_unet: true
+      train_text_encoder: false
+      gradient_checkpointing: true
+      noise_scheduler: flowmatch
+      optimizer: adamw8bit
+      timestep_type: shift
+      content_or_style: balanced
+      optimizer_params:
+        weight_decay: 0.0001
+      unload_text_encoder: false
+      cache_text_embeddings: true
+      lr: 0.0001
+      ema_config:
+        use_ema: false
+      skip_first_sample: true
+      disable_sampling: false
+      dtype: bf16
+      diff_output_preservation: false
+      loss_type: mse
+    logging:
+      log_every: 1
+      use_ui_logger: true
+    model:
+      name_or_path: Comfy-Org/MiniMax-H3-Image
+      arch: minimax_h3_image
+      quantize: true
+      qtype: convrot8
+      quantize_te: true
+      qtype_te: nvfp4
+      low_vram: false
+      layer_offloading: false
+      compile: false
+      assistant_lora_path: ostris/minimax_h3_training_adapter/minimax_h3_image_training_adapter_v1.safetensors
+    sample:
+      sampler: flowmatch
+      sample_every: 500
+      sample_start_step: 0
+      width: 2048
+      height: 2048
+      sample_steps: 6
+      guidance_scale: 1
+      samples:
+      - prompt: your_trigger, anime-style digital illustration, solo. A young woman with long black hair and red eyes, wearing a school uniform, smiling at the viewer. Plain white background, bright even lighting, medium close-up.
+      neg: ''
+      seed: 42
+      walk_seed: true
+meta:
+  name: your_project_name
+  version: '1.0'
