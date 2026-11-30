@@ -22,7 +22,7 @@ config:
         ignore_if_contains: []
     save:
       dtype: bf16
-      save_every: 250
+      save_every: 500
       max_step_saves_to_keep: 8
       save_format: diffusers
       push_to_hub: false
@@ -37,7 +37,6 @@ config:
       is_reg: false
       network_weight: 1
       resolution:
-      - 512
       - 768
       - 1024
       controls: []
@@ -71,7 +70,7 @@ config:
         ema_decay: 0.99
       skip_first_sample: true
       force_first_sample: false
-      disable_sampling: false
+      disable_sampling: true
       dtype: bf16
       diff_output_preservation: false
       diff_output_preservation_multiplier: 1
@@ -107,8 +106,8 @@ config:
       neg: ''
       seed: 42
       walk_seed: true
-      guidance_scale: 3
-      sample_steps: 30
+      guidance_scale: 3.6
+      sample_steps: 35
       num_frames: 1
       fps: 1
 meta:
